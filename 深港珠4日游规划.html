@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="深港珠4日游规划">
+<meta property="og:description" content="4月16-19日 豪&莎 深圳·香港迪士尼·珠海VAC 四日行程互动规划">
+<meta property="og:type" content="website">
+<meta name="description" content="深港珠4日游详细规划，含迪士尼、VAC电音节，互动选择方案">
+<title>深港珠4日游规划</title>
+<style>
+:root{
+  --pri:#2563eb;--pri-l:#dbeafe;--pri-d:#1d4ed8;
+  --acc:#f59e0b;--acc-l:#fef3c7;
+  --ok:#10b981;--ok-l:#d1fae5;
+  --err:#ef4444;
+  --bg:#f0f2f5;--card:#fff;--border:#e5e7eb;
+  --txt:#1e293b;--txt2:#64748b;--txt3:#94a3b8;
+  --d1:#8b5cf6;--d2:#ec4899;--d3:#f97316;--d4:#06b6d4;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.1);
+  --radius:14px;
+  --nav-h:60px;--top-h:0px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.6}
+
+.top-bar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--card);
+  padding:12px 16px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);
+  box-shadow:0 1px 8px rgba(0,0,0,.08);
+  transition:transform .3s
+}
+.top-row{display:flex;justify-content:space-between;align-items:center}
+.top-title{font-size:15px;font-weight:700;color:var(--txt)}
+.top-total{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.top-total.ok{color:var(--ok)}.top-total.over{color:var(--err)}.top-total.partial{color:var(--txt2)}
+.top-range{font-size:11px;color:var(--txt3);margin-top:2px}
+.top-track{height:4px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden}
+.top-fill{height:100%;border-radius:2px;transition:width .4s,background .3s}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn-sm{
+  font-size:12px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--pri);
+  color:var(--pri);background:none;cursor:pointer;font-weight:600;white-space:nowrap;
+  transition:all .2s;
+}
+.btn-sm:active{background:var(--pri);color:#fff;transform:scale(.96)}
+.btn-fill{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn-fill:active{background:var(--pri-d)}
+
+.content{
+  position:fixed;
+  top:0;left:0;right:0;
+  bottom:calc(var(--nav-h) + var(--safe-b));
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+}
+.page{display:none;padding:16px 16px 24px;min-height:100%}
+.page.active{display:block}
+.page-spacer{height:100px}
+
+.hero{
+  border-radius:var(--radius);overflow:hidden;margin-bottom:16px;
+  position:relative;color:#fff;padding:32px 20px 24px;
+}
+.hero-d1{background:linear-gradient(135deg,#7c3aed,#8b5cf6,#a78bfa)}
+.hero-d2{background:linear-gradient(135deg,#db2777,#ec4899,#f9a8d4)}
+.hero-d3{background:linear-gradient(135deg,#ea580c,#f97316,#fdba74)}
+.hero-d4{background:linear-gradient(135deg,#0891b2,#06b6d4,#67e8f9)}
+.hero-sum{background:linear-gradient(135deg,#1e3a5f,#2563eb,#7c3aed)}
+.hero h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.hero p{font-size:13px;opacity:.85}
+.hero-badge{
+  position:absolute;top:16px;right:16px;
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(255,255,255,.2);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:#fff;
+}
+
+.section{margin-bottom:16px}
+.section-title{font-size:13px;font-weight:700;color:var(--txt2);margin-bottom:10px;padding-left:4px}
+
+.tl-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;margin-bottom:12px;
+}
+.tl-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.tl-item:last-child{border-bottom:none}
+.tl-time{
+  font-size:12px;font-weight:700;color:var(--pri);white-space:nowrap;
+  min-width:48px;padding-top:1px;
+}
+.tl-text{font-size:13px;color:var(--txt);flex:1}
+
+.dec-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 16px;margin-bottom:14px;position:relative;
+}
+.dec-num{
+  position:absolute;top:-8px;left:14px;
+  background:var(--pri);color:#fff;font-size:11px;font-weight:700;
+  padding:2px 10px;border-radius:8px;
+}
+.dec-title{font-size:15px;font-weight:700;margin-bottom:12px;padding-top:6px}
+
+.opt{
+  border:2px solid var(--border);border-radius:12px;
+  padding:14px;margin-bottom:8px;cursor:pointer;
+  transition:all .2s;position:relative;
+}
+.opt:last-child{margin-bottom:0}
+.opt:active{transform:scale(.985)}
+.opt.selected{border-color:var(--pri);background:var(--pri-l)}
+.opt.selected .opt-check{background:var(--pri);border-color:var(--pri)}
+.opt.selected .opt-check::after{opacity:1}
+.opt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.opt-label{font-weight:700;font-size:14px;flex:1;padding-right:8px}
+.opt-price{font-weight:700;font-size:15px;color:var(--pri);white-space:nowrap}
+.opt-desc{font-size:12px;color:var(--txt2);line-height:1.5}
+.opt-link{
+  display:inline-block;margin-top:6px;font-size:12px;color:var(--pri);
+  text-decoration:none;font-weight:600;
+}
+.opt-link:active{opacity:.7}
+.opt-check{
+  position:absolute;top:14px;right:14px;
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid var(--border);background:var(--card);
+  transition:all .2s;display:flex;align-items:center;justify-content:center;
+}
+.opt-check::after{
+  content:'✓';font-size:12px;color:#fff;font-weight:700;opacity:0;transition:opacity .2s
+}
+
+.tag{
+  display:inline-block;font-size:10px;padding:1px 6px;
+  border-radius:4px;margin-right:4px;font-weight:700;vertical-align:middle;
+}
+.tag-save{background:var(--ok-l);color:#059669}
+.tag-exp{background:#fce7f3;color:#db2777}
+.tag-best{background:var(--acc-l);color:#b45309}
+.tag-rec{
+  position:absolute;top:-8px;right:14px;
+  background:var(--acc);color:#fff;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:6px;
+}
+
+.fixed-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;margin-bottom:14px;border-left:3px solid var(--txt3);
+}
+.fixed-card h4{font-size:14px;font-weight:700;margin-bottom:8px}
+.fixed-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--txt2)}
+.fixed-row strong{color:var(--txt)}
+
+.tips-card{
+  background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius);
+  padding:16px;margin-bottom:14px;
+}
+.tips-card h4{font-size:14px;font-weight:700;color:#92400e;margin-bottom:8px}
+.tips-card li{font-size:12px;color:#92400e;margin-left:16px;margin-bottom:4px}
+
+.sum-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;
+}
+.sum-row:last-child{border-bottom:none}
+.sum-row .sum-label{color:var(--txt2);flex:1}
+.sum-row .sum-val{font-weight:700;color:var(--txt);min-width:60px;text-align:right}
+.sum-row.total{padding:12px 0}
+.sum-row.total .sum-label{font-size:15px;font-weight:700;color:var(--txt)}
+.sum-row.total .sum-val{font-size:18px;color:var(--pri)}
+
+.plan-item{
+  background:var(--card);border-radius:12px;padding:14px 16px;
+  margin-bottom:8px;box-shadow:var(--shadow);
+}
+.plan-time{font-size:12px;font-weight:700;color:var(--pri);margin-bottom:2px}
+.plan-name{font-size:14px;font-weight:600;margin-bottom:2px}
+.plan-sub{font-size:12px;color:var(--txt2)}
+.plan-cost{font-size:13px;font-weight:700;color:var(--d3);margin-top:4px}
+
+.day-divider{
+  display:flex;align-items:center;gap:10px;margin:18px 0 12px;
+}
+.day-divider::before,.day-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.day-divider span{font-size:13px;font-weight:700;color:var(--txt2);white-space:nowrap}
+
+.empty-state{text-align:center;padding:40px 20px;color:var(--txt3);font-size:13px}
+
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--card);
+  border-top:1px solid var(--border);
+  display:flex;
+  padding-bottom:var(--safe-b);
+  box-shadow:0 -2px 10px rgba(0,0,0,.05);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 0 4px;cursor:pointer;position:relative;
+  transition:all .2s;color:var(--txt3);
+}
+.nav-item.active{color:var(--pri)}
+.nav-icon{font-size:20px;margin-bottom:1px;transition:transform .2s}
+.nav-item.active .nav-icon{transform:scale(1.1)}
+.nav-label{font-size:10px;font-weight:600}
+.nav-dot{
+  position:absolute;top:4px;right:calc(50% - 16px);
+  width:6px;height:6px;border-radius:50%;background:var(--err);
+  transition:opacity .2s;
+}
+.nav-dot.done{background:var(--ok)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page.active .dec-card,.page.active .tl-card,.page.active .plan-item{
+  animation:fadeIn .3s ease both;
+}
+.page.active .dec-card:nth-child(2){animation-delay:.05s}
+.page.active .dec-card:nth-child(3){animation-delay:.1s}
+.page.active .dec-card:nth-child(4){animation-delay:.15s}
+.page.active .dec-card:nth-child(5){animation-delay:.2s}
+
+@media(min-width:500px){
+  .content{max-width:420px;margin:0 auto;left:50%;transform:translateX(-50%)}
+  .bottom-nav{max-width:420px;left:50%;transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="topBar">
+  <div class="top-row">
+    <div>
+      <div class="top-title">两人总费用</div>
+      <div class="top-total partial" id="topTotal">¥0</div>
+      <div class="top-range">目标 ¥3,200 — ¥3,800（不含西安交通及VAC门票）</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-sm" onclick="resetAll()">重置</button>
+      <button class="btn-sm btn-fill" onclick="applyRec()">一键推荐</button>
+    </div>
+  </div>
+  <div class="top-track"><div class="top-fill" id="topFill"></div></div>
+</div>
+
+<div class="content" id="content"></div>
+
+<nav class="bottom-nav" id="bottomNav"></nav>
+
+<script>
+const DATA={
+  days:[
+    {
+      day:1,color:'d1',date:'4月16日 周四',title:'深圳相会 + 夜游',
+      desc:'百度国际大厦会合，海岸城晚餐，蛇口夜景',
+      icon:'🌃',
+      events:[
+        {time:'18:00',text:'百度国际大厦集合（南山区海天一路6号）'},
+        {time:'18:30',text:'出发去晚餐（见决策①）'},
+        {time:'20:00',text:'夜游活动（见决策②）'},
+        {time:'22:00',text:'入住酒店休息'},
+      ],
+      decisions:[
+        {
+          id:'d1',num:'①',title:'晚餐（18:30-19:30）',
+          opts:[
+            {id:'d1a',label:'A. 海上世界广场简餐',price:90,rec:0,
+             desc:'地铁2号线3站至海上世界站，广场周边茶餐厅/小吃档，人均¥45',tags:['save']},
+            {id:'d1b',label:'B. 蟹兴记·蟹黄面（海岸城）',price:164,rec:1,
+             desc:'打车10分钟至海岸城，招牌蟹黄拌面+蟹粉小笼包，人均¥82，大众点评4.5分',
+             link:'http://m.dianping.com/shop/1688651387',tags:['best']},
+            {id:'d1c',label:'C. 松哥油焖大虾（海岸城）',price:200,rec:0,
+             desc:'油焖大虾/蒜蓉小龙虾，人均¥101，大众点评4.3分',
+             link:'http://m.dianping.com/shop/32757717',tags:['exp']},
+          ]
+        },
+        {
+          id:'d2',num:'②',title:'夜游活动（20:00-21:30）',
+          opts:[
+            {id:'d2a',label:'A. 海上世界广场夜景',price:0,rec:1,
+             desc:'明华轮灯光秀 + 海滨步道 + 文化艺术中心外围，经典蛇口夜景',tags:['best']},
+            {id:'d2b',label:'B. 深圳人才公园',price:0,rec:0,
+             desc:'后海片区地标，星光桥灯光 + 远眺深圳湾大桥，从海岸城步行15分钟',tags:[]},
+            {id:'d2c',label:'C. 欢乐海岸',price:0,rec:0,
+             desc:'OCT创意园区，曲水湾灯光水岸 + 创意市集，从海岸城打车约15分钟',tags:[]},
+          ]
+        },
+        {
+          id:'d3',num:'③',title:'深圳住宿（连住2晚 4.16-18）',
+          opts:[
+            {id:'d3a',label:'A. 汉庭（海上世界招商路店）',price:538,rec:0,
+             desc:'招商路63号，标准连锁，干净整洁，¥269/晚×2',
+             link:'https://hotels.ctrip.com/hotel/70952.html',tags:['save']},
+            {id:'d3b',label:'B. 汉庭优佳（海上世界地铁站店）',price:600,rec:1,
+             desc:'地铁C出口120米，评分4.6，北欧风，6款枕头可选，¥300/晚×2',
+             link:'https://hotels.ctrip.com/hotel/70952.html',tags:['best']},
+            {id:'d3c',label:'C. 如家精选（南山科技园店）',price:760,rec:0,
+             desc:'好评率98%，评分4.9，含早餐，品质最高，¥380/晚×2',
+             link:'https://www.bthhotels.com/hotel/J75502',tags:['exp']},
+          ]
+        },
+      ]
+    },
+    {
+      day:2,color:'d2',date:'4月17日 周五',title:'香港迪士尼 + 购物',
+      desc:'福田口岸过关，迪士尼乐园，尖沙咀维港夜景',
+      icon:'🏰',
+      events:[
+        {time:'06:30',text:'早餐（见决策⑤）'},
+        {time:'07:00',text:'酒店出发 → 地铁至福田口岸（25分钟）'},
+        {time:'07:30',text:'福田口岸通关（约30-40分钟）'},
+        {time:'08:10',text:'港铁 落马洲→迪士尼站（50分钟）'},
+        {time:'09:00',text:'到达迪士尼排队（10:00开园）'},
+        {time:'10:00',text:'迪士尼：灰熊山矿车/铁甲奇侠/迷离大宅/魔雪奇缘'},
+        {time:'12:00',text:'迪士尼午餐（见决策⑥）'},
+        {time:'15:30',text:'离开迪士尼（见决策⑦）'},
+        {time:'~21:30',text:'回到深圳酒店休息'},
+      ],
+      decisions:[
+        {
+          id:'d4',num:'④',title:'迪士尼门票（周五 Tier 2）',
+          opts:[
+            {id:'d4a',label:'A. Klook 购票',price:1250,rec:1,
+             desc:'约HK$680/人≈¥625，2人共¥1250，电子票方便',
+             link:'https://www.klook.com/en-HK/activity/39-hong-kong-disneyland-resort-hong-kong/',tags:['best']},
+            {id:'d4b',label:'B. Trip.com/携程',price:1242,rec:0,
+             desc:'约HK$675/人≈¥621，2人共¥1242，价格最低',
+             link:'https://hk.trip.com/',tags:['save']},
+            {id:'d4c',label:'C. 迪士尼官网',price:1396,rec:0,
+             desc:'HK$759/人≈¥698，2人共¥1396，官方渠道但最贵',tags:['exp']},
+          ]
+        },
+        {
+          id:'d5',num:'⑤',title:'Day2 早餐（06:30-07:00）',
+          opts:[
+            {id:'d5a',label:'A. 便利店/面包',price:20,rec:1,
+             desc:'快速高效，7点出发时间紧',tags:['best']},
+            {id:'d5b',label:'B. 酒店自助早餐',price:50,rec:0,
+             desc:'汉庭优佳自助早餐¥25/人，从容但需早起',tags:[]},
+          ]
+        },
+        {
+          id:'d6',num:'⑥',title:'迪士尼午餐（12:00-13:00）',
+          opts:[
+            {id:'d6a',label:'A. 自带零食',price:30,rec:0,
+             desc:'入园前便利店买面包+饮料，最省钱但体验一般',tags:['save']},
+            {id:'d6b',label:'B. 园内快餐',price:140,rec:1,
+             desc:'火箭餐厅/大街小镇，两人分享套餐，体力消耗大需补充',tags:['best']},
+            {id:'d6c',label:'C. 园内正餐',price:200,rec:0,
+             desc:'皇室宴会厅/广场饭店正式套餐，体验好但性价比低',tags:['exp']},
+          ]
+        },
+        {
+          id:'d7',num:'⑦',title:'离园后方案（15:30-21:00）',
+          opts:[
+            {id:'d7a',label:'A. 东涌东荟城 + 快餐',price:270,rec:0,
+             desc:'迪士尼→东涌15分钟，东荟城Outlets购物，大家乐快餐。港铁¥180+晚餐¥90',
+             link:'https://www.citygateoutlets.com.hk/',tags:['save']},
+            {id:'d7b',label:'B. 东涌东荟城 + 太兴正餐',price:320,rec:0,
+             desc:'同A路线，晚餐升级太兴烧味+满记甜品。交通¥180+晚餐¥140',tags:[]},
+            {id:'d7c',label:'C. 尖沙咀 + 维港夜景 + 晚餐',price:390,rec:1,
+             desc:'港铁至尖沙咀50分钟，海港城/K11→翠华茶餐厅→星光大道维港夜景。交通¥220+晚餐¥170',
+             link:'https://www.weekendhk.com/restaurant/%E5%B0%96%E6%B2%99%E5%92%80%E7%B2%B5%E8%8F%9C%E5%BF%85%E9%A3%9F%E6%8E%A8%E4%BB%8B-3350100/',tags:['best']},
+          ]
+        },
+      ]
+    },
+    {
+      day:3,color:'d3',date:'4月18日 周六',title:'珠海 VAC Day 1',
+      desc:'嘟嘟巴士赴珠海，入住横琴，VAC电音节',
+      icon:'🎶',
+      events:[
+        {time:'08:30',text:'早餐（见决策⑧）'},
+        {time:'09:30',text:'退房打包出发'},
+        {time:'10:30',text:'嘟嘟巴士 深圳→珠海横琴（约2.5h）'},
+        {time:'13:00',text:'到达珠海，入住酒店放行李'},
+        {time:'13:30',text:'午餐（见决策⑪）'},
+        {time:'14:30',text:'休息补觉'},
+        {time:'15:30',text:'VAC晚餐（见决策⑫）'},
+        {time:'16:00',text:'打车出发去VAC（约15分钟）'},
+        {time:'16:00+',text:'VAC电音节 Day 1「Neo Zen 新·禅」三大主题舞台'},
+      ],
+      decisions:[
+        {
+          id:'d8',num:'⑧',title:'Day3 早餐（08:30-09:00）',
+          opts:[
+            {id:'d8a',label:'A. 便利店',price:20,rec:1,
+             desc:'退房出发日，快速解决',tags:['best']},
+            {id:'d8b',label:'B. 酒店自助早餐',price:50,rec:0,
+             desc:'¥25/人，吃好上路',tags:[]},
+          ]
+        },
+        {
+          id:'d9',num:'⑨',title:'深珠交通（往返含Day4回程）',
+          opts:[
+            {id:'d9a',label:'A. 嘟嘟城际巴士',price:220,rec:1,
+             desc:'微信小程序"嘟嘟城际巴士"，¥55/人/程，蛇口上车直达横琴',
+             link:'https://citybus.dudubashi.com/routes/shenzhen-to-zhuhai',tags:['best']},
+            {id:'d9b',label:'B. 直通车/定制巴士',price:320,rec:0,
+             desc:'含接驳直达长隆，¥80/人/程，更舒适但贵¥100',
+             link:'http://sz-cits.com.cn/news/3727/',tags:['exp']},
+          ]
+        },
+        {
+          id:'d10',num:'⑩',title:'珠海住宿（1晚 4.18-19）',
+          opts:[
+            {id:'d10a',label:'A. 半岛居舍（横琴口岸店）',price:180,rec:0,
+             desc:'距横琴口岸步行3分钟，距长隆5分钟车程，评分4.1',
+             link:'https://hotels.ctrip.com/hotels/25631415.html',tags:['save']},
+            {id:'d10b',label:'B. 如家商旅（横琴长隆店）',price:250,rec:1,
+             desc:'好评率96%，免费停车，步行可达万象世界美食区',
+             link:'https://hotels.ctrip.com/hotels/123683572.html',tags:['best']},
+            {id:'d10c',label:'C. 汉庭（横琴会展中心店）',price:300,rec:0,
+             desc:'评分4.7，步行可观澳门夜景',
+             link:'https://m.huazhu.com/Hotel/Detail/5190006',tags:['exp']},
+          ]
+        },
+        {
+          id:'d11',num:'⑪',title:'珠海午餐（13:30-14:30）',
+          opts:[
+            {id:'d11a',label:'A. 快餐/便利店',price:50,rec:1,
+             desc:'下午要休息+晚上VAC，午餐简单解决',tags:['best']},
+            {id:'d11b',label:'B. 万象世界美食区',price:100,rec:0,
+             desc:'各类正式餐厅，吃好再休息',tags:[]},
+          ]
+        },
+        {
+          id:'d12',num:'⑫',title:'VAC 当晚餐饮（15:30-16:00）',
+          opts:[
+            {id:'d12a',label:'A. 酒店附近提前吃饱',price:80,rec:1,
+             desc:'VAC场内食物贵且少，先吃好更靠谱',tags:['best']},
+            {id:'d12b',label:'B. VAC场内小吃',price:60,rec:0,
+             desc:'边嗨边吃，氛围感强但选择有限',tags:[]},
+          ]
+        },
+      ]
+    },
+    {
+      day:4,color:'d4',date:'4月19日 周日',title:'VAC Day 2 + 返程',
+      desc:'VAC电音节第二日，嘟嘟巴士返回深圳',
+      icon:'🚌',
+      events:[
+        {time:'10:00',text:'起床（前夜VAC嗨到很晚）'},
+        {time:'10:30',text:'早午餐（见决策⑬）'},
+        {time:'11:00',text:'退房，行李寄存或随身'},
+        {time:'12:00',text:'午餐（见决策⑭）'},
+        {time:'13:00',text:'VAC电音节 Day 2'},
+        {time:'17:00',text:'VAC结束，收拾出发'},
+        {time:'18:30',text:'嘟嘟巴士 珠海→深圳（约2.5h）'},
+        {time:'21:00',text:'到达深圳，旅程结束 🎉'},
+      ],
+      decisions:[
+        {
+          id:'d13',num:'⑬',title:'Day4 早午餐（10:00-11:00）',
+          opts:[
+            {id:'d13a',label:'A. 便利店/外卖',price:30,rec:1,
+             desc:'前夜晚睡，起得晚简单吃点',tags:['best']},
+            {id:'d13b',label:'B. 粤式早茶',price:80,rec:0,
+             desc:'珠海是广式早茶重镇，体验虾饺凤爪',tags:['exp']},
+          ]
+        },
+        {
+          id:'d14',num:'⑭',title:'Day4 午餐（12:00-12:30）',
+          opts:[
+            {id:'d14a',label:'A. 快餐简单解决',price:50,rec:1,
+             desc:'VAC马上开始，快速填饱',tags:['best']},
+            {id:'d14b',label:'B. 横琴正式午餐',price:100,rec:0,
+             desc:'最后一顿珠海饭，吃好再嗨',tags:[]},
+          ]
+        },
+      ]
+    },
+  ],
+  fixed:{label:'市内交通（地铁+打车全程）',price:140,
+    items:[
+      {label:'深圳地铁',price:40},
+      {label:'深圳打车',price:30},
+      {label:'珠海打车（酒店↔VAC×4程）',price:70},
+    ]
+  }
+};
+
+const BMIN=3200,BMAX=3800;
+let sel={};
+let tab='d1';
+
+function save(){try{localStorage.setItem('tour_sel',JSON.stringify(sel))}catch(e){}}
+function load(){try{const s=localStorage.getItem('tour_sel');if(s)sel=JSON.parse(s)}catch(e){}}
+
+function getTotal(){
+  let t=DATA.fixed.price;
+  DATA.days.forEach(d=>d.decisions.forEach(dec=>{
+    const s=sel[dec.id];
+    if(s){const o=dec.opts.find(x=>x.id===s);if(o)t+=o.price}
+  }));
+  return t;
+}
+
+function allDone(){
+  return DATA.days.every(d=>d.decisions.every(dec=>sel[dec.id]));
+}
+
+function dayDone(day){
+  return day.decisions.every(dec=>sel[dec.id]);
+}
+
+function dayTotal(day){
+  let t=0;
+  day.decisions.forEach(dec=>{
+    const s=sel[dec.id];
+    if(s){const o=dec.opts.find(x=>x.id===s);if(o)t+=o.price}
+  });
+  return t;
+}
+
+function tagHtml(tags){
+  return (tags||[]).map(t=>{
+    if(t==='save')return '<span class="tag tag-save">省钱</span>';
+    if(t==='exp')return '<span class="tag tag-exp">享受</span>';
+    if(t==='best')return '<span class="tag tag-best">性价比</span>';
+    return '';
+  }).join('');
+}
+
+function renderTopBar(){
+  const t=getTotal();
+  const el=document.getElementById('topTotal');
+  const fill=document.getElementById('topFill');
+  const done=allDone();
+  if(!done){
+    el.textContent='¥'+t.toLocaleString()+'（未选完）';
+    el.className='top-total partial';
+  }else if(t>BMAX){
+    el.textContent='¥'+t.toLocaleString();
+    el.className='top-total over';
+  }else{
+    el.textContent='¥'+t.toLocaleString();
+    el.className='top-total ok';
+  }
+  const pct=Math.min(100,(t/BMAX)*100);
+  fill.style.width=pct+'%';
+  fill.style.background=t>BMAX?'var(--err)':t>=BMIN?'var(--ok)':'var(--pri)';
+}
+
+function renderNav(){
+  const nav=document.getElementById('bottomNav');
+  const tabs=[
+    ...DATA.days.map(d=>({id:'d'+d.day,label:'D'+d.day,icon:d.icon,done:dayDone(d)})),
+    {id:'sum',label:'汇总',icon:'📋',done:allDone()}
+  ];
+  nav.innerHTML=tabs.map(t=>`
+    <div class="nav-item${tab===t.id?' active':''}" onclick="switchTab('${t.id}')">
+      <div class="nav-dot${t.done?' done':''}"></div>
+      <div class="nav-icon">${t.icon}</div>
+      <div class="nav-label">${t.label}</div>
+    </div>
+  `).join('');
+}
+
+function renderDay(day){
+  const c='var(--'+day.color+')';
+  let h=`
+    <div class="hero hero-${day.color}">
+      <div class="hero-badge">D${day.day}</div>
+      <h2>${day.title}</h2>
+      <p>${day.date} · ${day.desc}</p>
+    </div>
+  `;
+
+  h+='<div class="section"><div class="section-title">📍 时间线</div><div class="tl-card">';
+  day.events.forEach(ev=>{
+    h+=`<div class="tl-item"><div class="tl-time">${ev.time}</div><div class="tl-text">${ev.text}</div></div>`;
+  });
+  h+='</div></div>';
+
+  h+='<div class="section"><div class="section-title">🎯 决策项（点击选择）</div>';
+  day.decisions.forEach(dec=>{
+    h+=`<div class="dec-card"><div class="dec-num">${dec.num}</div><div class="dec-title">${dec.title}</div>`;
+    dec.opts.forEach(opt=>{
+      const isSel=sel[dec.id]===opt.id;
+      const cls=isSel?'selected':'';
+      h+=`
+        <div class="opt ${cls}" onclick="pick('${dec.id}','${opt.id}')">
+          ${opt.rec?'<div class="tag-rec">推荐</div>':''}
+          <div class="opt-check"></div>
+          <div class="opt-head">
+            <span class="opt-label">${opt.label}</span>
+            <span class="opt-price">¥${opt.price}</span>
+          </div>
+          <div class="opt-desc">${tagHtml(opt.tags)}${opt.desc}</div>
+          ${opt.link?`<a class="opt-link" href="${opt.link}" target="_blank" onclick="event.stopPropagation()">查看详情 →</a>`:''}
+        </div>
+      `;
+    });
+    h+='</div>';
+  });
+  h+='</div>';
+
+  const dt=dayTotal(day);
+  const dd=dayDone(day);
+  h+=`
+    <div class="fixed-card" style="border-left-color:${c}">
+      <h4>Day ${day.day} 小计</h4>
+      <div class="fixed-row"><span>${dd?'已选定':'部分选定'}</span><strong>¥${dt}</strong></div>
+    </div>
+  `;
+
+  return h;
+}
+
+function renderSummary(){
+  let h=`
+    <div class="hero hero-sum">
+      <div class="hero-badge">📋</div>
+      <h2>行程汇总</h2>
+      <p>所有选择一览 · 费用明细 · 行前清单</p>
+    </div>
+  `;
+
+  if(!allDone()){
+    h+=`<div class="empty-state">
+      <p style="font-size:32px;margin-bottom:12px">📝</p>
+      <p>请先在各天页面完成所有选择</p>
+      <p style="margin-top:8px">
+        ${DATA.days.map(d=>dayDone(d)?'<span style="color:var(--ok)">D'+d.day+' ✓</span>':'<span style="color:var(--err)">D'+d.day+' ✗</span>').join('&nbsp;&nbsp;')}
+      </p>
+    </div>`;
+    return h;
+  }
+
+  DATA.days.forEach(day=>{
+    const colors={d1:'var(--d1)',d2:'var(--d2)',d3:'var(--d3)',d4:'var(--d4)'};
+    h+=`<div class="day-divider"><span style="color:${colors[day.color]}">${day.icon} D${day.day} · ${day.date}</span></div>`;
+    day.events.forEach(ev=>{
+      const decMatch=ev.text.match(/决策[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭]/);
+      let extra='';
+      if(decMatch){
+        const numMap={'①':'d1','②':'d2','③':'d3','④':'d4','⑤':'d5','⑥':'d6','⑦':'d7','⑧':'d8','⑨':'d9','⑩':'d10','⑪':'d11','⑫':'d12','⑬':'d13','⑭':'d14'};
+        const decId=numMap[decMatch[0].replace('决策','')];
+        if(decId&&sel[decId]){
+          let found=null;
+          DATA.days.forEach(dd=>dd.decisions.forEach(dec=>{
+            if(dec.id===decId){const o=dec.opts.find(x=>x.id===sel[decId]);if(o)found=o}
+          }));
+          if(found){
+            extra=`<div class="plan-name">${found.label}</div><div class="plan-cost">¥${found.price}</div>`;
+          }
+        }
+      }
+      h+=`<div class="plan-item"><div class="plan-time">${ev.time}</div><div class="plan-sub">${ev.text}</div>${extra}</div>`;
+    });
+  });
+
+  h+='<div class="day-divider"><span>💰 费用明细</span></div>';
+  h+='<div class="tl-card">';
+  DATA.days.forEach(day=>{
+    day.decisions.forEach(dec=>{
+      const s=sel[dec.id];
+      if(!s)return;
+      const o=dec.opts.find(x=>x.id===s);
+      if(!o)return;
+      h+=`<div class="sum-row"><span class="sum-label">${dec.num} ${dec.title}</span><span class="sum-val">¥${o.price}</span></div>`;
+    });
+  });
+  h+=`<div class="sum-row"><span class="sum-label">🚕 ${DATA.fixed.label}</span><span class="sum-val">¥${DATA.fixed.price}</span></div>`;
+  const total=getTotal();
+  h+=`<div class="sum-row total"><span class="sum-label">总计</span><span class="sum-val" style="color:${total>BMAX?'var(--err)':'var(--ok)'}">¥${total.toLocaleString()}</span></div>`;
+  h+='</div>';
+
+  h+=`
+    <div class="tips-card">
+      <h4>📋 行前待办</h4>
+      <ul>
+        <li>提前3天+ Klook购买迪士尼门票（选可退款版本）</li>
+        <li>携程/美团预订深圳+珠海酒店（VAC期间珠海可能涨价）</li>
+        <li>嘟嘟巴士小程序购票选座（VAC周末方向紧张）</li>
+        <li>淘宝购买2张八达通卡，充值HK$150/张</li>
+        <li>VAC实名制入场，务必带身份证原件</li>
+        <li>手机装好：港铁MTR Mobile + 嘟嘟巴士小程序 + 八达通App</li>
+      </ul>
+    </div>
+  `;
+
+  h+=`
+    <div class="fixed-card">
+      <h4>🚕 市内交通明细（固定 ¥${DATA.fixed.price}）</h4>
+      ${DATA.fixed.items.map(i=>`<div class="fixed-row"><span>${i.label}</span><strong>¥${i.price}</strong></div>`).join('')}
+    </div>
+  `;
+
+  return h;
+}
+
+function render(){
+  const content=document.getElementById('content');
+  let h='';
+  DATA.days.forEach(day=>{
+    const id='d'+day.day;
+    h+=`<div class="page${tab===id?' active':''}" id="page-${id}">${renderDay(day)}<div class="page-spacer"></div></div>`;
+  });
+  h+=`<div class="page${tab==='sum'?' active':''}" id="page-sum">${renderSummary()}<div class="page-spacer"></div></div>`;
+  content.innerHTML=h;
+  renderTopBar();
+  renderNav();
+  updateContentPadding();
+}
+
+function updateContentPadding(){
+  const topH=document.getElementById('topBar').offsetHeight;
+  document.getElementById('content').style.paddingTop=topH+'px';
+}
+
+function pick(decId,optId){
+  sel[decId]=optId;
+  save();
+  render();
+}
+
+function switchTab(t){
+  tab=t;
+  render();
+  document.getElementById('content').scrollTop=0;
+}
+
+function applyRec(){
+  DATA.days.forEach(d=>d.decisions.forEach(dec=>{
+    const r=dec.opts.find(o=>o.rec);
+    if(r)sel[dec.id]=r.id;
+  }));
+  save();
+  render();
+}
+
+function resetAll(){
+  sel={};
+  save();
+  render();
+}
+
+load();
+render();
+window.addEventListener('resize',updateContentPadding);
+</script>
+</body>
+</html>
